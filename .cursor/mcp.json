@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "shanny": {
+      "command": "${workspaceFolder}/target/release/shanny-mcp.exe",
+      "args": [],
+      "env": {
+        "PATH": "${workspaceFolder}/target/release:${env:PATH}"
+      },
+      "description": "GPU capture analysis tool — analyze .rdc files, inspect pipeline state, shaders, textures, mesh data, and auto-capture frames"
+    }
+  }
+}

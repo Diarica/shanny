@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/shanny-core",
+    "crates/shanny-rdc",
+    "crates/shanny-cli",
+    "crates/shanny-mcp",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"

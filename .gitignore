@@ -1,0 +1,51 @@
+# ─── Rust ─────────────────────────────────────────────
+target/
+Cargo.lock
+
+# ─── C++ helper build ────────────────────────────────
+helper/build/
+helper/include/renderdoc/
+helper/*.lib
+helper/*.exp
+helper/*.obj
+helper/*.exe
+helper/renderdoc.def
+helper/renderdoc.exports.txt
+helper/genlib.bat
+helper/dl_tostr.ps1
+helper/download_sdk.bat
+helper/download_sdk.sh
+helper/test_run.ps1
+
+# ─── Build output ────────────────────────────────────
+build.bat
+
+# ─── Generated artifacts ─────────────────────────────
+*.rdc
+*.bmp
+*.obj
+test_mesh.obj
+mesh_*.obj
+*_rt.bmp
+captures/
+shanny_capture_*/
+
+# ─── Scripts / temp files ───────────────────────────
+test_mcp.py
+test_helper.ps1
+capture_fibre.ps1
+capture_fibre.cs
+list_exports.py
+
+# ─── OS files ────────────────────────────────────────
+Thumbs.db
+.DS_Store
+desktop.ini
+*.swp
+*.swo
+
+# ─── IDE ─────────────────────────────────────────────
+.idea/
+.vscode/
+*.sln
+*.vcxproj*

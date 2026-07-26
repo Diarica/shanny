@@ -1,0 +1,10 @@
+[package]
+name = "shanny-mcp"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+shanny-core = { path = "../shanny-core" }
+shanny-rdc = { path = "../shanny-rdc" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
