@@ -51,9 +51,9 @@ fn main() {
         }
         Commands::Capture {
             exe,
-            args,
             frames,
             output_dir,
+            args,
         } => {
             cmd_capture(exe, args, *frames, output_dir);
         }
@@ -570,7 +570,12 @@ fn cmd_capture(exe: &str, args: &[String], frames: u32, output_dir: &str) {
 
     // Normalize path
     let exe_path = std::path::PathBuf::from(exe.replace('/', "\\"));
-    let working_dir = exe_path.parent().map(|p| p.to_path_buf()).unwrap_or_default();
+    // For relative paths, use cwd as working dir. For absolute paths, use exe's parent.
+    let working_dir = if exe_path.is_relative() {
+        std::env::current_dir().unwrap_or_default()
+    } else {
+        exe_path.parent().map(|p| p.to_path_buf()).unwrap_or_default()
+    };
 
     // Find renderdoccmd
     let rcmd = std::env::current_exe()

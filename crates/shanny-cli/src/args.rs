@@ -90,11 +90,14 @@ pub enum Commands {
     Capture {
         /// 可执行文件路径
         exe: String,
-        #[arg(allow_hyphen_values = true, trailing_var_arg = true)]
-        args: Vec<String>,
+        /// Capture 帧数 (默认 5)
         #[arg(short = 'n', long, default_value = "5")]
         frames: u32,
+        /// 输出目录 (默认当前目录)
         #[arg(short, long, default_value = ".")]
         output_dir: String,
+        /// 传给目标程序的参数（用 -- 分隔）
+        #[arg(allow_hyphen_values = true)]
+        args: Vec<String>,
     },
 }
